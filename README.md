@@ -1,107 +1,52 @@
-In this project, let's build **Technology Cards** by applying the concepts we have learned till now.
+A responsive React application that dynamically renders cards showcasing various 4.0 Technologies (Data Scientist, IoT Developer, VR Developer, and ML Engineer). The project demonstrates component reusability, prop drilling, and dynamic list rendering in React.
 
-### Refer to the image below:
+🚀 Technologies Used
+React.js – A JavaScript library for building component-based user interfaces.
 
-<br/>
-<div style="text-align: center;">
-<img src="https://assets.ccbp.in/frontend/content/react-js/technology-cards-lg-output.png" alt="simple-cards-app-output" style="max-width:70%;box-shadow:0 2.8px 2.2px rgba(0, 0, 0, 0.12)">
-</div>
-<br/>
+JavaScript (ES6+) – Used for array manipulation (.map()), object destructuring, and dynamic component rendering.
 
-### Design Files
+CSS3 – Used for custom layouts, dynamic border colors via template literals, and responsive design grid structures.
 
-<details>
-<summary>Click to view</summary>
+HTML5 – Used to structure semantic elements like lists (<ul>, <li>) and imagery.
 
-- [Extra Small (Size < 576px), Small (Size >= 576px), and Medium (Size >= 768px)](https://assets.ccbp.in/frontend/content/react-js/technology-cards-sm-output.png)
-- [Large (Size >= 992px) and Extra Large (Size >= 1200px)](https://assets.ccbp.in/frontend/content/react-js/technology-cards-lg-output.png)
+✨ Features
+Reusable Components: Implements a generic <CardItem /> component that accepts unique details via props.
 
-</details>
+Dynamic List Rendering: Renders a list of cards dynamically from an array of objects using JavaScript's .map() method.
 
-### Set Up Instructions
+Responsive Layout: Features a grid layout that seamlessly scales from mobile screens (single-column) to larger desktop viewports (two-column grid).
 
-<details>
-<summary>Click to view</summary>
+Dynamic Design Classes: Injects border styles dynamically onto individual cards using template literals (${className}).
 
-- Download dependencies by running `npm install`
-- Start up the app using `npm start`
-</details>
+🛠️ Project Structure
+Plaintext
+src/
+├── components/
+│   └── CardItem/
+│       ├── index.js      # CardItem Component (Receives props & structures HTML)
+│       └── index.css     # Styles specific to CardItem (Border highlights)
+├── App.js                # Core App Component (Holds data array & passes props)
+├── App.css               # Global application styles & layout grids
+└── index.js              # Application entry point
+💻 Getting Started
+Follow these instructions to get the project up and running on your local machine:
 
-### Completion Instructions
+1. Prerequisites
+Make sure you have Node.js installed on your machine.
 
-<details>
-<summary>Functionality to be added</summary>
-<br/>
+2. Installation
+Clone the repository and install the project dependencies by running:
 
-The app must have the following functionalities
+Bash
+npm install
+3. Run the Application
+Start the local development server:
 
-- The App is provided with `cardsList`. It consists of a list of cardItem objects with the following properties in each cardItem object
+Bash
+npm start
+The app will open automatically in your browser at http://localhost:3000.
 
-  |     Key     | Data Type |
-  | :---------: | :-------: |
-  |     id      |  Number   |
-  |    title    |  String   |
-  | description |  String   |
-  |   imgUrl    |  String   |
-  |  className  |  String   |
+📝 Important Requirements Satisfied
+Unique Keys: Every item rendered via the map loop uses the dataset's unique id as its key prop.
 
-- The value of the key `id` should be used as a key to the `CardItem` component.
-- The value of the key `className` should be used for the HTML list item in the `CardItem` component.
-
-</details>
-
-<details>
-<summary>Implementation Files</summary>
-<br/>
-
-Use these files to complete the implementation:
-
-- `src/App.js`
-- `src/App.css`
-- `src/components/CardItem/index.js`
-- `src/components/CardItem/index.css`
-</details>
-
-### Important Note
-
-<details>
-<summary>Click to view</summary>
-
-<br/>
-
-**The following instructions are required for the tests to pass**
-
-- Each `CardItem` should have an HTML image element with `alt` attribute value as the value of the key **title** in `cardsList`
-</details>
-
-### Resources
-
-<details>
-<summary>Colors</summary>
-
-<br/>
-
-<div style="background-color: #f4faff; width: 150px; padding: 10px; color: black">Hex: #f4faff</div>
-<div style="background-color: #64748b; width: 150px; padding: 10px; color: white">Hex: #64748b</div>
-<div style="background-color: #ffffff; width: 150px; padding: 10px; color: black">Hex: #ffffff</div>
-<div style="background-color: #ff4f64; width: 150px; padding: 10px; color: white">Hex: #ff4f64</div>
-<div style="background-color: #00a8e7; width: 150px; padding: 10px; color: white">Hex: #00a8e7</div>
-<div style="background-color: #44c4a1; width: 150px; padding: 10px; color: white">Hex: #44c4a1</div>
-<div style="background-color: #fcc200; width: 150px; padding: 10px; color: white">Hex: #fcc200</div>
-<div style="background-color: #171f46; width: 150px; padding: 10px; color: white">Hex: #171f46</div>
-
-</details>
-
-<details>
-<summary>Font-families</summary>
-
-- Roboto
-
-</details>
-
-> ### _Things to Keep in Mind_
->
-> - All components you implement should go in the `src/components` directory.
-> - Don't change the component folder names as those are the files being imported into the tests.
-> - **Do not remove the pre-filled code**
-> - Want to quickly review some of the concepts you’ve been learning? Take a look at the Cheat Sheets.
+Accessibility (Alt Tags): Every card image dynamically assigns the title text to its alt attribute to ensure proper accessibility and test pass compliance.
